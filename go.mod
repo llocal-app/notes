@@ -2,7 +2,7 @@ module github.com/llocal-app/notes
 
 go 1.24.0
 
-require llocal.app/kit v0.1.9
+require llocal.app/kit v0.4.0
 
 require (
 	github.com/dustin/go-humanize v1.0.1 // indirect

@@ -9,6 +9,10 @@ It is a small app on [llocal's kit](https://github.com/llocal-app/kit): one Go s
 SQLite file and a page of plain HTML. It has no login of its own: whatever runs it signs
 people in and tells it who is there.
 
+An AI agent connected to llocal can read and add notes as the person who connected it, and
+tick them off. The three `app.Tool` calls in `main.go` make it so: each names one of the routes
+and says what it does, and the kit does the rest.
+
 ## Run it
 
 On llocal, press the button above. llocal builds it, puts it behind sign-in at an address of
