@@ -16,7 +16,9 @@
     input:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
     ul { list-style: none; margin: 24px 0 0; padding: 0; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(15, 18, 24, .04); }
     ul:empty { display: none; }
-    li { padding: 14px 16px; overflow-wrap: anywhere; }
+    li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; overflow-wrap: anywhere; }
+    li input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--blue); }
+    li.done span { color: var(--mute); text-decoration: line-through; }
     li + li { border-top: 1px solid var(--line); }
     small { display: block; color: var(--mute); font-size: 13px; }
     footer { margin-top: 32px; color: var(--mute); font-size: 14px; }
@@ -35,8 +37,15 @@
     async function load() {
       const notes = await (await fetch('/api/notes')).json();
       list.replaceChildren(...notes.map(n => {
-        const li = document.createElement('li');
-        li.append(n.body, Object.assign(document.createElement('small'), { textContent: n.by }));
+        const li = Object.assign(document.createElement('li'), { className: n.done ? 'done' : '' });
+        const tick = Object.assign(document.createElement('input'), { type: 'checkbox', checked: n.done, ariaLabel: 'Done' });
+        tick.onchange = async () => {
+          await fetch('/api/notes/done', { method: 'POST', body: JSON.stringify({ id: n.id, done: tick.checked }) });
+          load();
+        };
+        const text = document.createElement('span');
+        text.append(n.body, Object.assign(document.createElement('small'), { textContent: n.by }));
+        li.append(tick, text);
         return li;
       }));
     }
